@@ -1,0 +1,98 @@
+:host { display: block; }
+
+.menu-container {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  overflow-y: auto;
+  padding: 28px 18px;
+  background: linear-gradient(180deg, var(--ink-2) 0%, #13131b 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.12);
+}
+
+.menu-container h3 {
+  margin: 0;
+  padding: 0 6px 14px;
+  color: #fff;
+  font-size: 1.5rem;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--coral), transparent) 1;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+}
+
+.menu-list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: var(--soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  background: transparent;
+  transition: all 0.4s var(--ease-bounce);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  font-size: 17px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.3s ease, transform 0.3s var(--ease-bounce);
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: 22px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.3s ease;
+}
+
+.menu-list a:hover,
+.menu-list a:focus-visible,
+.menu-list a.active {
+  background: var(--grad-cool);
+  color: #fff;
+  transform: translateX(4px);
+  box-shadow: 0 10px 20px rgba(118, 75, 162, 0.4);
+}
+.menu-list a:hover .icon,
+.menu-list a:focus-visible .icon,
+.menu-list a.active .icon { background: rgba(255, 255, 255, 0.2); transform: rotate(-8deg) scale(1.1); }
+.menu-list a:hover .arrow,
+.menu-list a:focus-visible .arrow,
+.menu-list a.active .arrow { opacity: 1; transform: translateX(0); }
+
+@media (max-width: 900px) {
+  .menu-container {
+    position: static;
+    height: auto;
+    padding: 12px 14px;
+    box-shadow: none;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    overflow-x: auto;
+  }
+  .menu-container h3 { display: none; }
+  .menu-list { flex-direction: row; margin: 0; }
+  .menu-list a { padding: 6px 14px 6px 8px; white-space: nowrap; border-radius: var(--radius-pill); }
+  .menu-list a:hover, .menu-list a:focus-visible { transform: translateY(-2px); }
+  .arrow { display: none; }
+  .icon { width: 30px; height: 30px; font-size: 15px; }
+}

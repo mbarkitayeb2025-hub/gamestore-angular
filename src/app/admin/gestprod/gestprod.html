@@ -1,0 +1,44 @@
+<section class="manage">
+  <h2>Gestion des produits</h2>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (prod of produits(); track prod.id) {
+          <tr>
+            <td><span class="chip">#{{ prod.id }}</span></td>
+            <td>
+              <div class="title-cell">
+                <img class="thumb" [src]="prod.image" alt="">
+                <span>{{ prod.nom }}</span>
+              </div>
+            </td>
+            <td>
+              <select #cat class="cat-select" (change)="onCategoryChange(prod.id, cat.value)">
+                <option value="" [selected]="!prod.categId">Aucune</option>
+                @for (c of categories; track c.id) {
+                  <option [value]="c.id" [selected]="prod.categId === c.id">{{ c.icon }} {{ c.nom }}</option>
+                }
+              </select>
+            </td>
+            <td>
+              <button class="btn btn-danger btn-sm" (click)="onDelete(prod.id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="empty">Aucun produit pour le moment.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <app-product-add (added)="loadProducts()"></app-product-add>
+</section>

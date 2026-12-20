@@ -1,1 +1,220 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --ink: #12121a;
+  --ink-2: #1a1a24;
+  --ink-3: #2a2a35;
+  --text: #2d2d3d;
+  --muted: #6b7280;
+  --soft: #a0aab8;
+  --paper: #fffaf5;
+
+  --coral: #ff7e5f;
+  --peach: #feb47b;
+  --red: #ff4b2b;
+  --pink: #ff416c;
+  --indigo: #667eea;
+  --violet: #764ba2;
+  --mint: #10b981;
+  --amber: #f59e0b;
+
+  --grad-warm: linear-gradient(135deg, var(--coral), var(--peach));
+  --grad-hot: linear-gradient(135deg, var(--red), var(--pink));
+  --grad-cool: linear-gradient(135deg, var(--indigo), var(--violet));
+  --grad-night: linear-gradient(135deg, var(--ink-2), var(--ink-3));
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 14px rgba(18, 18, 26, 0.06);
+  --shadow-md: 0 10px 30px rgba(18, 18, 26, 0.10);
+  --shadow-lg: 0 24px 60px rgba(18, 18, 26, 0.25);
+  --glow-coral: 0 10px 28px rgba(255, 126, 95, 0.40);
+  --glow-violet: 0 10px 28px rgba(118, 75, 162, 0.40);
+
+  --ease-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-display: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  --font-body: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  --nav-h: 70px;
+  --menu-w: 260px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(at 8% 12%, rgba(255, 228, 230, 0.9) 0px, transparent 45%),
+    radial-gradient(at 92% 78%, rgba(255, 236, 210, 0.9) 0px, transparent 45%),
+    radial-gradient(at 70% 8%, rgba(222, 214, 255, 0.55) 0px, transparent 40%),
+    radial-gradient(at 50% 50%, rgba(255, 255, 255, 1) 0px, transparent 55%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  color: var(--ink);
+}
+h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+h3 { font-size: 1.5rem; }
+
+p { margin: 0 0 1em; }
+img { max-width: 100%; display: block; }
+button, input, textarea { font: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff7e5f, #feb47b);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #e06c4a, #e8a35d); }
+::selection { background: var(--coral); color: #fff; }
+
+.gradient-text {
+  background: var(--grad-hot);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.2;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s ease,
+              background 0.3s ease, color 0.3s ease;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+.btn:hover::before { left: 100%; }
+
+.btn-primary {
+  background: var(--grad-night);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.btn-primary:hover {
+  background: var(--grad-warm);
+  transform: translateY(-3px);
+  box-shadow: var(--glow-coral);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink-3);
+}
+.btn-ghost:hover {
+  background: var(--grad-cool);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: var(--glow-violet);
+}
+
+.btn-danger {
+  background: var(--grad-hot);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 75, 43, 0.30);
+}
+.btn-danger:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(255, 75, 43, 0.45);
+}
+
+.btn-block { width: 100%; }
+.btn-sm { padding: 0.5rem 1rem; font-size: 1rem; }
+
+.btn:active { transform: translateY(0) scale(0.98); }
+
+.btn:disabled,
+.btn:disabled:hover {
+  background: #e8ecf1;
+  color: #a0aec0;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.btn:disabled::before { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  background: #fff;
+  color: var(--ink-3);
+  box-shadow: var(--shadow-sm);
+}
+.chip-dark { background: var(--ink-2); color: #fff; }
+.chip-warn { background: #fff4dc; color: #a15c07; }
+.chip-ok   { background: #dcfaec; color: #08704c; }
+.chip-hot  { background: #ffe4e6; color: #c0243c; }
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,92 @@
+<div class="form-container">
+  <h2>Ajouter un produit</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onAddProduct()">
+
+    <div class="field full">
+      <label for="nom">Nom du produit</label>
+      <input id="nom" type="text" formControlName="nom" placeholder="Entrez le nom">
+      @if (productForm.controls.nom.invalid && productForm.controls.nom.touched) {
+        <small class="error">Le nom du produit est obligatoire.</small>
+      }
+    </div>
+
+    <div class="field full">
+      <label for="categId">Catégorie</label>
+      <select id="categId" formControlName="categId">
+        <option value="">Aucune catégorie</option>
+        @for (c of categories; track c.id) {
+          <option [value]="c.id">{{ c.icon }} {{ c.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="prix">Prix</label>
+      <input id="prix" type="number" formControlName="prix">
+    </div>
+
+    <div class="field">
+      <label for="stock">Quantité en stock</label>
+      <input id="stock" type="number" formControlName="stock">
+    </div>
+
+    <div class="field">
+      <label for="solde">Solde (%)</label>
+      <input id="solde" type="number" formControlName="solde">
+    </div>
+
+    <div class="full uploads">
+      <div class="upload">
+        <span class="upload-title">Image principale</span>
+        <div class="upload-box" [class.has-image]="preview1()">
+          @if (preview1()) {
+            <img [src]="preview1()!" alt="Aperçu de l'image principale">
+          } @else {
+            <span class="placeholder">🖼️</span>
+            <span class="hint">Aucune image</span>
+          }
+        </div>
+        <div class="upload-actions">
+          <input #mainFile id="image" class="file-input" type="file" accept="image/*" (change)="onFileSelected($event, 'image')">
+          <label for="image" class="btn btn-ghost btn-sm">{{ preview1() ? 'Changer' : 'Choisir une image' }}</label>
+          @if (preview1()) {
+            <button type="button" class="link-btn" (click)="removeImage('image')">Retirer</button>
+          }
+        </div>
+      </div>
+
+      <div class="upload">
+        <span class="upload-title">Image au survol (côté)</span>
+        <div class="upload-box" [class.has-image]="preview2()">
+          @if (preview2()) {
+            <img [src]="preview2()!" alt="Aperçu de l'image au survol">
+          } @else {
+            <span class="placeholder">🖼️</span>
+            <span class="hint">Aucune image</span>
+          }
+        </div>
+        <div class="upload-actions">
+          <input #sideFile id="image2" class="file-input" type="file" accept="image/*" (change)="onFileSelected($event, 'image2')">
+          <label for="image2" class="btn btn-ghost btn-sm">{{ preview2() ? 'Changer' : 'Choisir une image' }}</label>
+          @if (preview2()) {
+            <button type="button" class="link-btn" (click)="removeImage('image2')">Retirer</button>
+          }
+        </div>
+      </div>
+
+      @if (fileError()) {
+        <small class="error full">{{ fileError() }}</small>
+      } @else {
+        <small class="hint-line full">Sans image à survol, l'image principale est utilisée.</small>
+      }
+    </div>
+
+    <div class="field full">
+      <label for="description">Description</label>
+      <textarea id="description" rows="4" formControlName="description"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary full" [disabled]="productForm.invalid">Ajouter</button>
+  </form>
+</div>

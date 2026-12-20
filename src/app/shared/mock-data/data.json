@@ -1,0 +1,60 @@
+{
+  "produits": [
+    {
+      "id": "1",
+      "nom": "Prod1",
+      "prix": 60,
+      "image": "images/prod1.jpg",
+      "image2": "images/prod1_b.jpg",
+      "stock": 10,
+      "solde": 0,
+      "description": "boring hidden",
+      "categId": "action"
+    },
+    {
+      "id": "2",
+      "nom": "Prod2",
+      "prix": 40,
+      "image": "images/prod2.jpg",
+      "image2": "images/prod2_b.jpg",
+      "stock": 5,
+      "solde": 50,
+      "description": "",
+      "categId": "horror"
+    },
+    {
+      "id": "3",
+      "nom": "Prod3",
+      "prix": 54,
+      "image": "images/prod3.jpg",
+      "image2": "images/prod3_b.jpg",
+      "stock": 0,
+      "solde": 0,
+      "description": "Ac black flag",
+      "categId": "rpg"
+    },
+    {
+      "id": "4",
+      "nom": "Prod4",
+      "prix": 50.5,
+      "image": "images/prod4.jpg",
+      "image2": "images/prod4_b.jpg",
+      "stock": 2,
+      "solde": 30,
+      "description": "",
+      "categId": "consoles"
+    },
+    {
+      "nom": "Assassin Creed 1",
+      "prix": 20,
+      "stock": 33,
+      "description": "Play AC 1 Remake version",
+      "image": "images/default2.png",
+      "image2": "images/default2.png",
+      "solde": 10,
+      "id": "YnTojn9SuA4",
+      "categId": "action"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

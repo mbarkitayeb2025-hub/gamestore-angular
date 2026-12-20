@@ -1,0 +1,87 @@
+<header class="shop-head">
+  @if (categorie(); as cat) {
+    <h2>{{ cat.icon }} {{ cat.nom }}</h2>
+  } @else {
+    <h2>Nos produits</h2>
+  }
+  @if (visibles().length > 0) {
+    <span class="chip">{{ visibles().length }} produits</span>
+  }
+  @if (categorieId()) {
+    <a routerLink="/home/products" class="back-link">← Tous les jeux</a>
+  }
+</header>
+
+<div class="products-container">
+  @for (prod of visibles(); track prod.id; let i = $index) {
+
+    <article class="product-card" [ngClass]="{'rupture': prod.stock === 0}"
+             [style.animation-delay.ms]="(i % 8) * 80">
+
+      @if (prod.solde > 0) {
+        <span class="ribbon">-{{ prod.solde }}%</span>
+      }
+
+      <div class="media" (mouseenter)="onHover(prod.id)" (mouseleave)="onLeave()">
+        <img
+          [src]="hoveredProductId === prod.id ? prod.image2 : prod.image"
+          alt="{{ prod.nom }}"
+        >
+
+        @if (prod.stock === 0) {
+          <span class="chip chip-dark stock-chip">Rupture</span>
+        } @else if (prod.stock <= 3) {
+          <span class="chip chip-warn stock-chip">Plus que {{ prod.stock }}</span>
+        }
+      </div>
+
+      <div class="card-body">
+        <h3>{{ prod.nom }}</h3>
+
+        @if (prod.solde > 0) {
+          <p class="price">
+            <del>{{ prod.prix | number:'1.0-2' }} dt</del>
+            <strong>{{ (prod.prix - (prod.prix * prod.solde / 100)) | number:'1.0-2' }} dt</strong>
+          </p>
+        } @else {
+          <p class="price"><strong class="regular">{{ prod.prix | number:'1.0-2' }} dt</strong></p>
+        }
+
+        @if (prod.stock === 0) {
+          <p class="unavailable">non disponible</p>
+        }
+      </div>
+
+      <div class="actions">
+        @if (prod.stock !== 0) {
+          <button class="btn btn-primary btn-block">Ajouter au panier</button>
+        }
+        <button class="btn btn-ghost btn-block" [disabled]="!prod.description" (click)="afficherDetails(prod)">Détails</button>
+      </div>
+    </article>
+  } @empty {
+    <div class="empty-state">
+      <span class="empty-icon">🕹️</span>
+      @if (erreur()) {
+        <h3>Aucun produit à afficher</h3>
+        <p>Impossible de charger les produits depuis <code>http://localhost:3000/produits</code>.</p>
+        <p class="error-detail">{{ erreur() }}</p>
+      } @else if (produits().length === 0) {
+        <h3>Aucun produit à afficher</h3>
+        <p>La liste de produits reçue est vide. Ajoutez un produit depuis l'espace Admin.</p>
+      } @else {
+        <h3>Aucun jeu dans cette catégorie</h3>
+        <p>Associez des produits à cette catégorie depuis Admin, dans Manage Products.</p>
+        <a routerLink="/home/products" class="btn btn-primary">Voir tous les jeux</a>
+      }
+    </div>
+  }
+</div>
+
+@if (selectedProduct) {
+  <app-product-detail
+    [message]="'Salut, je suis ton père !'"
+    [produit]="selectedProduct"
+    (close)="selectedProduct = null">
+  </app-product-detail>
+}

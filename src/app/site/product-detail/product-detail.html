@@ -1,0 +1,28 @@
+<div class="backdrop" (click)="close.emit()"></div>
+
+<div class="detail-card" role="dialog" aria-modal="true">
+  @if (produit) {
+    <button type="button" class="x-btn" aria-label="Close" (click)="close.emit()">✕</button>
+
+    <div class="media">
+      <img [src]="produit.image" alt="{{ produit.nom }}">
+    </div>
+
+    <h2>{{ produit.nom }}</h2>
+
+    <p class="price-line"><strong>Price:</strong> <span class="chip chip-dark">{{ produit.prix }} dt</span></p>
+    <p class="stock-line">
+      <strong>Stock:</strong>
+      @if (produit.stock === 0) {
+        <span class="chip chip-dark">Out of stock</span>
+      } @else if (produit.stock <= 3) {
+        <span class="chip chip-warn">Only {{ produit.stock }} left</span>
+      } @else {
+        <span class="chip chip-ok">{{ produit.stock }} in stock</span>
+      }
+    </p>
+    <p class="desc"><strong>Description:</strong> {{ produit.description || 'No description available.' }}</p>
+
+    <button (click)="close.emit()" class="btn btn-danger close-btn">Close</button>
+  }
+</div>

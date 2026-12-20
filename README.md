@@ -1,59 +1,99 @@
-# Boutique
+# 🎮 GameStore
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.1.
+A video game store front end built with **Angular**, with a public shop and an admin area for managing products. Product data is served by a local **json-server** REST API.
 
-## Development server
+## Features
 
-To start a local development server, run:
+**Shop**
+- Product grid with sale ribbons, discounted prices, and low-stock / out-of-stock badges
+- Image swap on hover
+- Details pop-up showing price, stock and description
+- Sidebar categories that open a filtered list (`/home/category/:id`)
+- About and Contact pages, plus a custom 404 page
+
+**Admin**
+- Product table with category selector and delete button
+- "Add product" form with category, stock, discount, and main + hover picture upload (with live preview)
+- Table refreshes automatically after each change
+
+## Tech stack
+
+- Angular (standalone components, signals, new control flow `@if` / `@for`)
+- TypeScript
+- Reactive Forms
+- Angular Router with nested routes
+- Plain CSS design system (custom properties, gradients, responsive layout)
+- json-server as a fake REST API
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (LTS)
+- Angular CLI: `npm install -g @angular/cli`
+
+### Installation
+
+```bash
+git clone https://github.com/mbarkitayeb2025-hub/gamestore-angular.git
+cd gamestore-angular
+npm install
+```
+
+### Run the API
+
+```bash
+npm run api
+```
+
+The API is available at `http://localhost:3000/produits`.
+
+### Run the app
+
+In a second terminal:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200`.
 
-## Code scaffolding
+## Routes
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Path | Page |
+| --- | --- |
+| `/home/products` | All products |
+| `/home/category/:id` | Products of one category (`action`, `horror`, `rpg`, `consoles`, `accessories`) |
+| `/home/about` | About |
+| `/home/contact` | Contact |
+| `/admin/homeadm` | Admin home |
+| `/admin/gestprod` | Manage products and add new ones |
+| anything else | 404 page |
 
-```bash
-ng generate component component-name
+## Project structure
+
+```
+src/app
+├── admin
+│   ├── gestprod        product table
+│   ├── homeadm         admin welcome page
+│   └── product-add     add-product form with picture upload
+├── services            ProductService (HTTP calls)
+├── shared
+│   ├── mock-data       data.json (API database) and categories
+│   └── models          Produit, Categorie, Client
+└── site
+    ├── home            hero banner + child routes
+    ├── products        product grid
+    ├── product-detail  details pop-up
+    ├── menu            category sidebar
+    ├── navigation-bar  top bar
+    ├── about
+    ├── contact
+    └── page-not-found
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Notes
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Pictures uploaded from the admin form are shrunk in the browser and saved inside `data.json` as text, because json-server cannot store files.
+- Stop the API before editing `data.json` by hand, otherwise json-server may overwrite your changes.

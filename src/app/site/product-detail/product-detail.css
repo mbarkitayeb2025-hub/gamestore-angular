@@ -1,0 +1,92 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 24, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.detail-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 36px 32px 32px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 28px 28px 28px 70px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(255, 126, 95, 0.5);
+  animation: zoomIn 0.4s var(--ease-bounce);
+}
+
+.detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--coral), var(--pink), var(--violet));
+}
+
+.x-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  font-size: 15px;
+  color: var(--ink-3);
+  background: #f1f1f5;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-bounce), background 0.3s ease, color 0.3s ease;
+}
+.x-btn:hover { background: var(--grad-hot); color: #fff; transform: rotate(90deg) scale(1.1); }
+
+.media {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  padding: 16px;
+  max-width: 300px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff1ea, #ffe4e6 60%, #ece6ff);
+}
+
+.media img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s ease;
+}
+.media img:hover { transform: scale(1.08) rotate(2deg); }
+
+h2 { margin-bottom: 12px; color: var(--ink-2); }
+
+.price-line, .stock-line { margin-bottom: 0.6em; font-size: 1.1rem; }
+.price-line .chip, .stock-line .chip { font-size: 1rem; margin-left: 6px; }
+
+.desc { color: var(--muted); }
+.desc strong { color: var(--text); }
+
+.close-btn { margin-top: 12px; padding-left: 2rem; padding-right: 2rem; border-radius: var(--radius-pill); }
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.8) translateY(50px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}

@@ -1,0 +1,17 @@
+<aside class="menu-container">
+  <h3>Categories</h3>
+  <ul class="menu-list">
+    <li>
+      <a routerLink="/home/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span class="icon">🕹️</span><span class="label">Tous les jeux</span><span class="arrow">›</span>
+      </a>
+    </li>
+    @for (c of categories; track c.id) {
+      <li>
+        <a [routerLink]="['/home/category', c.id]" routerLinkActive="active">
+          <span class="icon">{{ c.icon }}</span><span class="label">{{ c.nom }}</span><span class="arrow">›</span>
+        </a>
+      </li>
+    }
+  </ul>
+</aside>
