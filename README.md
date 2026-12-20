@@ -25,11 +25,26 @@ A video game store front end built with **Angular**, with a public shop and an a
 - Plain CSS design system (custom properties, gradients, responsive layout)
 - json-server as a fake REST API
 
+## What this project covers
+
+Built to practice the topics from my Angular course:
+
+- **Components and data binding:** interpolation, property binding and event binding
+- **Control flow and directives:** `@if`, `@for`, `@empty`, `ngClass`, and pipes
+- **Flat routing:** `routerLink`, `routerLinkActive`, route parameters (`category/:id`) and a wildcard 404 page
+- **Nested routing:** child routes with `<router-outlet>` for the shop (`/home/...`) and the admin area (`/admin/...`)
+- **Input and Output:** the product grid sends data to the details pop-up with `@Input` and listens for its close event with `@Output`
+- **Services:** a `ProductService` injected into components
+- **Forms:** a reactive form with validation to add products
+- **HttpClient:** GET, POST, PATCH and DELETE requests against a json-server REST API
+
+Also used: signals and computed values for state and filtering, and a responsive layout with CSS Grid, Flexbox and custom properties.
+
 ## Getting started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (LTS)
+- [Node.js](https://nodejs.org/) (a current LTS version)
 - Angular CLI: `npm install -g @angular/cli`
 
 ### Installation
